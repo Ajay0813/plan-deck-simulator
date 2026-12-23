@@ -1,0 +1,1 @@
+{"scripts":{"dev":"vite","build":"vite build && node bundle.js"},"type":"module","private":true,"dependencies":{"@types/react":"^19.3.4","@types/react-dom":"^19.3.0","lucide-react":"^1.96.0","motion":"^15.0.3","react":"^19.3.1","react-dom":"^19.3.1","typescript":"^7.1.2","vite":"^8.4.5","zustand":"^5.1.1"}}
