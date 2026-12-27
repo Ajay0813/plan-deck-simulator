@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "plan-deck": {
+      "command": "/opt/homebrew/Cellar/node/25.5.0/bin/node",
+      "args": [
+        "/Users/ajay/.codex/plugins/cache/plan-deck-local/plan-deck/0.1.0/server.mjs"
+      ],
+      "tool_timeout_sec": 55
+    }
+  }
+}

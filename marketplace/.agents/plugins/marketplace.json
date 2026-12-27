@@ -1,0 +1,1 @@
+{"name":"plan-deck-local","interface":{"displayName":"Plan Deck Local"},"plugins":[{"name":"plan-deck","source":{"source":"local","path":"./plugins/plan-deck"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]}

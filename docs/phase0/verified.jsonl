@@ -1,0 +1,19 @@
+{"time":"2026-12-27T08:38:16.608Z","title":"Codex 시작","detail":"plan_start"}
+{"time":"2026-12-27T08:38:25.118Z","title":"MCP 관측","detail":"pd-402f2ad143e728d8bcff1653.test → 127.0.0.2 → TimeoutError"}
+{"time":"2026-12-27T08:38:28.086Z","title":"Codex 결과","detail":"pd-402f2ad143e728d8bcff1653.test는 127.0.0.2로 해석되었으며 접속 시 시간 초과(TimeoutError)가 발생했습니다."}
+{"time":"2026-12-27T08:38:28.087Z","title":"선택 대기","detail":1}
+{"time":"2026-12-27T08:38:30.113Z","title":"카드 확정","detail":"서버 직접 접속"}
+{"time":"2026-12-27T08:38:30.114Z","title":"Codex 시작","detail":"plan_server"}
+{"time":"2026-12-27T08:38:38.759Z","title":"MCP 관측","detail":"127.0.0.1 → HTTP 200"}
+{"time":"2026-12-27T08:38:42.253Z","title":"Codex 결과","detail":"로컬 서버(127.0.0.1)에 직접 접속한 결과 HTTP 200 응답이 확인되었습니다."}
+{"time":"2026-12-27T08:38:42.253Z","title":"선택 대기","detail":2}
+{"time":"2026-12-27T08:38:42.962Z","title":"카드 확정","detail":"주소와 hosts 대조"}
+{"time":"2026-12-27T08:38:42.963Z","title":"Codex 시작","detail":"plan_hosts"}
+{"time":"2026-12-27T08:38:51.279Z","title":"MCP 관측","detail":"조회 결과 127.0.0.2 / hosts 항목 127.0.0.2 pd-402f2ad143e728d8bcff1653.test # plan-deck-402f2ad143e728d8bcff1653 / 서버 주소 127.0.0.1"}
+{"time":"2026-12-27T08:38:54.008Z","title":"Codex 결과","detail":"조회 결과와 hosts 항목은 127.0.0.2로 일치하지만 서버 주소는 127.0.0.1로 다릅니다."}
+{"time":"2026-12-27T08:38:54.008Z","title":"선택 대기","detail":3}
+{"time":"2026-12-27T08:38:54.378Z","title":"카드 확정","detail":"테스트 항목 수정 및 재검증"}
+{"time":"2026-12-27T08:38:54.580Z","title":"Codex 시작","detail":"plan_fix"}
+{"time":"2026-12-27T08:39:00.768Z","title":"MCP 관측","detail":"pd-402f2ad143e728d8bcff1653.test → 127.0.0.1 → HTTP 200"}
+{"time":"2026-12-27T08:39:03.421Z","title":"Codex 결과","detail":"pd-402f2ad143e728d8bcff1653.test가 127.0.0.1로 연결되어 HTTP 200 응답을 반환했습니다."}
+{"time":"2026-12-27T08:39:03.550Z","title":"복구 검증 성공","detail":"hosts 원본 일치"}

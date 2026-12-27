@@ -1,0 +1,82 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Plan Deck · Codex</title>
+<style>
+*{box-sizing:border-box}body{max-width:1240px;margin:auto;background:#10151e;color:#edf1fa;padding:24px 4%;font:15px/1.55 system-ui;word-break:keep-all;overflow-wrap:anywhere}
+header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}header{padding-bottom:18px;border-bottom:1px solid #303844}
+strong{letter-spacing:1px}strong:before{content:'';display:inline-block;width:14px;height:19px;background:#aba6ff;border-radius:3px;transform:rotate(12deg);box-shadow:-5px 2px #6861d2;margin:0 12px -4px 6px}
+small,summary,p{color:#a7b2c6}h1{font-size:clamp(22px,3vw,30px);margin:24px 0}h2{font-size:17px}
+main{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-color:#47516a transparent}
+button{color:inherit;background:#1a2230;border:1px solid #394355;border-radius:12px;cursor:pointer;text-align:left;font:inherit;padding:14px}
+button:hover,button:focus-visible,button[aria-pressed=true]{border-color:#b6afff;background:#242c43}
+main button{flex:1 0 194px;max-width:248px;overflow:hidden;padding:0;display:flex;flex-direction:column;align-items:stretch}
+figure{margin:0;padding:14px}img{height:115px;width:100%;object-fit:contain;display:block}
+article{padding:14px}b{display:block;margin:8px 0}em,#status{font-style:normal;font-size:13px;color:#85dfc1}
+[data-status=failed]{color:#ffb99f}[data-status=running]{color:#c4baff}
+aside{margin:18px 0;border-left:3px solid #a49af9;padding:6px 14px}
+section button{display:block;width:100%;margin:8px 0}
+section button:after{content:'→';float:right;color:#bdb6ff}
+summary{cursor:pointer}details{margin:24px 0;font-size:14px}footer{color:#959eb3;font-size:12px;margin:32px 0}
+</style>
+<header><strong>PLAN DECK　<small>0.1</small></strong><span id="status" role="status">연결 중</span></header>
+<h1></h1><div class="line"><h2>작업 타임라인</h2><small id="count"></small></div>
+<main></main><aside></aside><section></section>
+<details><summary>실행 기록</summary><div id="log"></div></details>
+<footer>CODEX　/　LOCAL　 ·　Illustrations by unDraw</footer>
+<script>
+const art=/*art*/{}, $=s=>document.querySelector(s)
+const meta={inspect:['탐색','server-status','#d3eafa'],plan:['계획','status-page','#ffeac0'],edit:['수정','maintenance','#e4dfff'],test:['검증','system-update','#d3f2e7'],review:['검토','server-status','#ffdfcd'],complete:['완료','healthy-server','#d3f2e7'],ask:['판단','status-page','#ffeac0'],answer:['선택','status-page','#ffeac0']}
+const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;return e}
+const headers={authorization:'Bearer '+location.hash.slice(1)}
+let stamp='',waiting=false
+function render({title,events}){
+ const key=title+':'+events.length
+ if(stamp===key)return
+ stamp=key
+ $('h1').textContent=title
+ const last=events.at(-1),decision=events.findLast(e=>['ask','answer','complete'].includes(e.kind))
+ const ask=decision?.kind==='ask'?decision:null
+ $('#status').textContent=ask?'선택 대기':last?.kind==='complete'?'작업 종료':last?.kind==='stop'?'턴 종료':'진행 중'
+ const log=$('#log'),main=$('main'),section=$('section')
+ log.replaceChildren();main.replaceChildren();section.replaceChildren()
+ const rows=[]
+ for(const e of events){
+   log.append(el('p',new Date(e.time).toLocaleTimeString()+'　'+e.title+'　'+(e.detail||'')))
+   if(e.kind==='stage'&&rows.at(-1)?.status==='running'&&rows.at(-1).stage===e.stage)rows.pop()
+   if(e.kind==='stage'||meta[e.kind])rows.push(e)
+ }
+ $('#count').textContent=rows.length+'장'
+ rows.forEach((e,i)=>{
+   const [label,img,tone]=meta[e.stage||e.kind],b=el('button',''),fig=el('figure',''),pic=new Image()
+   pic.src=art[e.status==='failed'?'server-failure':img];pic.alt='';fig.style.background=tone;fig.append(pic)
+   const body=el('article',''),line=el('div','');line.className='line'
+   const status=e.kind==='ask'?(e===ask?'선택 대기':'응답됨'):({running:'진행 중',failed:'실패',done:'완료'})[e.status]||'기록'
+   const badge=el('em',status);badge.dataset.status=e.status||''
+   line.append(el('small',String(i+1).padStart(2,'0')+'　'+label),badge)
+   body.append(line,el('b',e.title),el('small',new Date(e.time).toLocaleTimeString()))
+   b.append(fig,body)
+   b.onclick=()=>{for(const x of main.children)x.setAttribute('aria-pressed',String(x===b));$('aside').textContent=e.detail||e.title}
+   main.append(b)
+ })
+ if(rows.length){main.lastChild.click();main.scrollLeft=main.scrollWidth}
+ else $('aside').textContent='첫 작업을 기다리는 중입니다.'
+ if(ask){
+   section.append(el('h2',ask.title))
+   ;[...ask.options,'취소'].forEach((option,i)=>{
+    const b=el('button',option)
+    b.onclick=async()=>{
+      if(waiting)return
+      waiting=true
+      try{const r=await fetch('/choice/'+ask.key+'/'+i,{method:'POST',headers});if(!r.ok)throw Error()}
+      catch{$('#status').textContent='선택을 확인해 주세요';stamp=''}
+      finally{waiting=false}
+    }
+    section.append(b)
+   })
+   section.scrollIntoView({block:'nearest'})
+ }
+}
+async function tick(){
+ try{const r=await fetch('/state',{headers});if(!r.ok)throw Error();render(await r.json());setTimeout(tick,800)}
+ catch{$('#status').textContent='연결 종료 · 새로고침으로 재시도'}
+}
+tick()
+</script></html>

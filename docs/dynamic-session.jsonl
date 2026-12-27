@@ -1,0 +1,13 @@
+{"time":"2026-12-27T08:42:03.071Z","title":"Codex 시작","detail":"plan_start"}
+{"time":"2026-12-27T08:42:11.976Z","title":"MCP 관측","detail":"pd-9c7d683f83a68a56efe2f42b.test → 127.0.0.2 → TimeoutError"}
+{"time":"2026-12-27T08:42:19.096Z","title":"Codex 결과","detail":"테스트 도메인이 127.0.0.2로 해석됐지만 접속 시간이 초과되어 서버 상태와 주소 설정을 확인해야 합니다."}
+{"time":"2026-12-27T08:42:19.097Z","title":"Codex 제안","detail":[{"title":"서버 응답과 hosts 설정 확인","why":"127.0.0.2 접속이 시간 초과된 원인이 서버 장애인지 주소 설정 불일치인지 판별합니다.","evidence":"127.0.0.2 → TimeoutError","steps":["server","hosts"]},{"title":"hosts와 실제 조회 주소 비교","why":"도메인 조회 결과인 127.0.0.2가 hosts 설정과 일치하는지 확인합니다.","evidence":"pd-9c7d683f83a68a56efe2f42b.test → 127.0.0.2","steps":["hosts"]},{"title":"서버 TCP 연결과 HTTP 응답 확인","why":"TimeoutError가 TCP 연결 단계에서 발생하는지 HTTP 응답 단계에서 발생하는지 구분합니다.","evidence":"TimeoutError","steps":["tcp","server"]}]}
+{"time":"2026-12-27T08:42:19.098Z","title":"선택 대기","detail":1}
+{"time":"2026-12-27T08:42:23.858Z","title":"카드 확정","detail":"서버 응답과 hosts 설정 확인 · server+hosts"}
+{"time":"2026-12-27T08:42:23.859Z","title":"Codex 시작","detail":"plan_server_hosts"}
+{"time":"2026-12-27T08:42:30.526Z","title":"MCP 관측","detail":"127.0.0.1 → HTTP 200\n조회 결과 127.0.0.2 / hosts 항목 127.0.0.2 pd-9c7d683f83a68a56efe2f42b.test # plan-deck-9c7d683f83a68a56efe2f42b / 서버 주소 127.0.0.1"}
+{"time":"2026-12-27T08:42:38.894Z","title":"Codex 결과","detail":"서버는 127.0.0.1에서 HTTP 200으로 정상 응답하지만 hosts와 도메인 조회 결과는 127.0.0.2여서 주소 불일치가 접속 실패의 유력한 원인입니다."}
+{"time":"2026-12-27T08:42:38.894Z","title":"Codex 제안","detail":[{"title":"hosts 주소를 127.0.0.1로 수정","why":"hosts에 등록된 127.0.0.2를 정상 응답하는 서버 주소 127.0.0.1로 변경해 주소 불일치를 해소합니다.","evidence":"조회 결과 127.0.0.2 / hosts 항목 127.0.0.2","steps":["fix"]},{"title":"서버 TCP 연결 확인","why":"127.0.0.1에서 HTTP 200이 확인된 상태에서 TCP 연결도 정상인지 추가로 판별합니다.","evidence":"127.0.0.1 → HTTP 200","steps":["tcp"]},{"title":"도메인 접속 실패 재확인","why":"현재 조회 주소 127.0.0.2에서 이전의 TimeoutError가 재현되는지 확인합니다.","evidence":"조회 결과 127.0.0.2","steps":["retry"]}]}
+{"time":"2026-12-27T08:42:38.894Z","title":"선택 대기","detail":2}
+{"time":"2026-12-27T08:44:24.124Z","title":"카드 확정","detail":"종료 및 원상 복구 · stop"}
+{"time":"2026-12-27T08:44:24.271Z","title":"사용자 종료","detail":"hosts 원본 일치"}

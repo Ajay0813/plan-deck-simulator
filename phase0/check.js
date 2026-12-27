@@ -1,0 +1,21 @@
+async page=>{
+  const card=name=>page.getByRole('button',{name})
+  const server=card('서버 직접 접속')
+  await server.waitFor({timeout:105000})
+  await page.waitForTimeout(1500)
+  if(await page.getByText('Codex 시작',{exact:false}).count()!==1)throw Error('early continuation')
+  await server.click()
+  const duplicate=await page.evaluate(async()=> (await fetch('/choose/1/server',{method:'POST',headers:{authorization:'Bearer '+location.hash.slice(1)}})).status)
+  if(duplicate!==409)throw Error('duplicate accepted')
+  await page.reload()
+  await card('주소와 hosts 대조').click({timeout:105000})
+  const repair=card('테스트 항목 수정')
+  await repair.waitFor({timeout:105000})
+  await page.screenshot({path:'output/before.png',fullPage:true})
+  await repair.click()
+  await card('수정 후 제거 · 확정').click()
+  await page.getByText('테스트 종료 · 원본 일치').waitFor({timeout:105000})
+  await page.screenshot({path:'output/after.png',fullPage:true})
+  if(await page.getByText('Codex 시작').count()!==4 || !await page.getByText('복구 검증 성공').count())throw Error('bad execution count or repair')
+  return {duplicate,turns:4,restored:true}
+}

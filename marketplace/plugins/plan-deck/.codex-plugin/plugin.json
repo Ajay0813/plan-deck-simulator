@@ -1,0 +1,8 @@
+{
+  "name": "plan-deck",
+  "version": "0.1.0",
+  "description": "Visualize Codex work and request decisions in a local illustrated timeline.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {"displayName":"Plan Deck","shortDescription":"작업 카드와 의사결정 보드","category":"Productivity"}
+}

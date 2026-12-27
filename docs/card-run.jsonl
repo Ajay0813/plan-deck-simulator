@@ -1,0 +1,16 @@
+{"time":"2026-12-27T08:49:03.682Z","title":"Codex 시작","detail":"plan_start"}
+{"time":"2026-12-27T08:49:12.198Z","title":"MCP 관측","detail":"pd-bcf8306b8df5dfe1c35e1d69.test → 127.0.0.2 → TimeoutError"}
+{"time":"2026-12-27T08:49:18.949Z","title":"Codex 결과","detail":"테스트 도메인이 127.0.0.2로 해석됐지만 접속 시간이 초과되어 서버 상태와 주소 매핑을 확인해야 합니다."}
+{"time":"2026-12-27T08:49:18.949Z","title":"Codex 제안","detail":[{"title":"서버 직접 접속 후 hosts 비교","why":"127.0.0.2 접속에서 발생한 시간 초과가 서버 장애인지 주소 매핑 오류인지 판별할 수 있습니다.","evidence":"127.0.0.2 → TimeoutError","steps":["server","hosts"]},{"title":"hosts와 조회 주소 우선 비교","why":"조회된 127.0.0.2가 hosts 설정과 일치하는지 확인해 주소 매핑 오류 가능성을 판단할 수 있습니다.","evidence":"127.0.0.2","steps":["hosts"]},{"title":"서버 TCP 연결 후 HTTP 확인","why":"TimeoutError가 TCP 연결 단계에서 발생하는지 HTTP 응답 단계에서 발생하는지 구분할 수 있습니다.","evidence":"TimeoutError","steps":["tcp","server"]}]}
+{"time":"2026-12-27T08:49:18.951Z","title":"선택 대기","detail":1}
+{"time":"2026-12-27T08:49:43.421Z","title":"카드 확정","detail":"서버 직접 접속 후 hosts 비교 · server+hosts"}
+{"time":"2026-12-27T08:49:43.421Z","title":"Codex 시작","detail":"plan_server_hosts"}
+{"time":"2026-12-27T08:49:48.977Z","title":"MCP 관측","detail":"127.0.0.1 → HTTP 200\n조회 결과 127.0.0.2 / hosts 항목 127.0.0.2 pd-bcf8306b8df5dfe1c35e1d69.test # plan-deck-bcf8306b8df5dfe1c35e1d69 / 서버 주소 127.0.0.1"}
+{"time":"2026-12-27T08:49:55.284Z","title":"Codex 결과","detail":"서버는 127.0.0.1에서 HTTP 200으로 정상 응답했지만 hosts가 127.0.0.2를 가리켜 주소 불일치가 접속 장애의 원인으로 판단됩니다."}
+{"time":"2026-12-27T08:49:55.284Z","title":"Codex 제안","detail":[{"title":"hosts 주소를 127.0.0.1로 수정","why":"hosts에 등록된 127.0.0.2를 정상 응답한 서버 주소 127.0.0.1로 변경해 주소 불일치를 해소합니다.","evidence":"hosts 항목 127.0.0.2","steps":["fix"]},{"title":"TCP 연결 확인 후 도메인 재접속","why":"127.0.0.1의 HTTP 200 응답과 기존 도메인 시간 초과를 비교해 서버 연결과 도메인 접속 장애가 여전히 구분되는지 확인합니다.","evidence":"127.0.0.1 → HTTP 200","steps":["tcp","retry"]}]}
+{"time":"2026-12-27T08:49:55.285Z","title":"선택 대기","detail":2}
+{"time":"2026-12-27T08:49:55.719Z","title":"카드 확정","detail":"hosts 주소를 127.0.0.1로 수정 · fix"}
+{"time":"2026-12-27T08:49:55.923Z","title":"Codex 시작","detail":"plan_fix"}
+{"time":"2026-12-27T08:50:03.118Z","title":"MCP 관측","detail":"pd-bcf8306b8df5dfe1c35e1d69.test → 127.0.0.1 → HTTP 200"}
+{"time":"2026-12-27T08:50:06.429Z","title":"Codex 결과","detail":"hosts 수정 후 pd-bcf8306b8df5dfe1c35e1d69.test가 127.0.0.1로 연결되어 HTTP 200을 반환했으며, 도메인 접속이 정상 복구되었습니다."}
+{"time":"2026-12-27T08:50:06.484Z","title":"복구 검증 성공","detail":"hosts 원본 일치"}
