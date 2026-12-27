@@ -1,0 +1,160 @@
+.rpi {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 100%;
+  height: 100%;
+  min-height: 0;
+  color: #fff2d7;
+  background: #0d2424;
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+.rpi-stage {
+  position: relative;
+  overflow: clip;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  grid-area: 1/1;
+  margin-top: 48px;
+}
+.rpi-stage:active {
+  cursor: grabbing;
+}
+.rpi-world {
+  position: absolute;
+  transform-origin: 0 0;
+}
+.rpi-world [aria-expanded="true"] {
+  outline: 3px solid #f1cc84;
+  outline-offset: 4px;
+}
+.rpi-world:not([data-density="full"]) [data-replay-extra],
+.rpi-world[data-density="title"] [data-replay-description] {
+  visibility: hidden;
+}
+.rpi-tools,
+.rpi-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rpi-tools {
+  grid-area: 1/1;
+  align-self: start;
+  justify-self: end;
+  margin: 5px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.rpi-tools span {
+  width: 44px;
+  text-align: center;
+}
+.rpi-detail {
+  grid-area: 1/2;
+  width: min(400px, 45vw);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #102a29;
+  border-left: 1px solid #bcd1c136;
+}
+.rpi-head {
+  padding: 10px 16px;
+  border-bottom: 1px solid #bcd1c136;
+  color: #f1cc84;
+}
+.rpi-head button:last-child,
+.rpi-content svg {
+  margin-left: auto;
+}
+.rpi-tools button,
+.rpi-detail button {
+  font: inherit;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.rpi-tools button:hover,
+.rpi-detail button:hover {
+  background: #cee0cd14;
+}
+.rpi :focus-visible {
+  outline: 3px solid #f1cc84;
+  outline-offset: 2px;
+}
+.rpi-stage:focus-visible {
+  outline-offset: -4px;
+}
+.rpi-content {
+  overflow: auto;
+  padding: 20px 24px;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.rpi-content h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.rpi-content h3 {
+  margin: 16px 0 4px;
+  color: #f1cc84;
+  font-size: 14px;
+}
+.rpi-content p {
+  margin: 4px 0;
+  color: #d5e3de;
+}
+.rpi-content button {
+  width: 100%;
+  border-top: 1px solid #bcd1c136;
+  border-radius: 0;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 9px 2px;
+}
+.rpi-content span,
+.rpi-content small {
+  color: #edcc93;
+  font: 13px/1.6 monospace;
+}
+.rpi-content pre {
+  background: #081c1d;
+  padding: 16px;
+  white-space: pre-wrap;
+  font: 14px/1.65 monospace;
+  border-radius: 8px;
+}
+.rpi-world button[aria-expanded],
+.rpi-detail button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rpi-content h2:focus-visible {outline:none;text-decoration:underline;text-decoration-color:#f1cc84;text-underline-offset:4px}
+@media(max-height:780px){
+  .rpi-content {padding:12px 20px}
+  .rpi-content h3 {margin-top:9px}
+  .rpi-content button {padding:6px 2px}
+}
+.rpi-head {height:62px;box-sizing:border-box;font-weight:650;padding:10px 24px}
+.rpi-content {padding:22px 24px}
+.rpi-content h2 {font-size:22px;letter-spacing:-.04em}
+.rpi-content small {color:#cbb984}
+.rpi-content h2:focus-visible {text-decoration:none}
+.rpi-content .rpi-verdict {margin:13px 0;padding:11px 12px;background:#f1cc840d;color:#f1cc84;border:1px dashed #f1cc8478;border-radius:8px}
+.rpi-content .rpi-jump {width:auto;border:1px solid #ffffff38;padding:8px 14px;border-radius:8px}
+.rpi-content footer {color:#a5bdb4;border-top:1px solid #ffffff20;padding:17px 0;margin-top:24px;font-size:12px}
+.rpi-content pre {margin-top:8px;border:1px solid #ffffff18}
+@media(max-height:780px){
+  .rpi-content {padding:12px 20px}
+  .rpi-content .rpi-verdict {margin:7px 0;padding:6px 10px}
+}

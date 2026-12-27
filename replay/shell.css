@@ -1,0 +1,78 @@
+.pd-shell {
+  --gold:#f1cc84;
+  --muted:#b4c8bf;
+  height:100dvh;display:grid;grid-template-rows:66px minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);font:14px/1.5 -apple-system,"Apple SD Gothic Neo",sans-serif;
+  word-break:keep-all;
+}
+.pd-head,.pd-head a,.pd-head strong,.pd-head button,.pd-context,.pd-guide,.pd-summary strong {
+  display:flex;align-items:center;gap:9px;
+}
+.pd-head {
+  padding:0 32px;gap:24px;border-bottom:1px solid #ffffff20;background:#0b2021;
+}
+.pd-head a {color:#fff2d7;text-decoration:none;font:bold 25px Georgia,serif;letter-spacing:-.035em}
+.pd-head a svg,.pd-head strong,.pd-log time {color:var(--gold)}
+.pd-head strong {font-weight:500;margin-left:auto;font-size:13px}
+.pd-context {padding-left:22px;border-left:1px solid #ffffff30;font:13px monospace;color:var(--muted)}
+.pd-head button {color:inherit;cursor:pointer;font:inherit;background:transparent;padding:7px;border:0;border-radius:7px}
+.pd-head > button:first-of-type {border:1px solid #ffffff36;padding:7px 14px}
+.pd-head button:hover {background:#ffffff10}
+.pd-head dialog {width:min(420px,80vw);max-height:72vh;color:inherit;border:1px solid #577068;background:#102c2b;border-radius:14px;padding:20px 24px;box-shadow:0 12px 70px #041415aa}
+.pd-head dialog::backdrop {background:#061818a8}
+.pd-head dialog div {display:flex;align-items:center;justify-content:space-between}
+.pd-head h2 {margin:0;font-size:20px}
+.pd-head dialog p {color:#ceded7;line-height:1.7}
+.pd-head .pd-log {width:100%;border-radius:0;border-top:1px solid #ffffff20;padding:12px 4px;text-align:left}
+.pd-log small {margin-left:auto;color:var(--muted)}
+.pd-table {position:relative;isolation:isolate;overflow:clip;--top:86px;--bottom:32px}
+.pd-table:before,.pd-table:after {
+  content:"";position:absolute;z-index:-1;width:420px;height:350px;opacity:.28;
+  background:repeating-radial-gradient(ellipse at 79% 20%,transparent 0 9px,#c1ab61 10px,transparent 11px 13px);
+  mask-image:radial-gradient(ellipse at 80% 20%,black,transparent 68%);
+}
+.pd-table:before {right:-75px;top:-62px;transform:skew(-12deg)}
+.pd-table:after {left:-74px;bottom:-60px;transform:rotate(180deg) skew(-12deg)}
+.pd-summary {position:absolute;z-index:1;top:24px;left:40px;right:235px;pointer-events:none}
+.pd-summary h1 {display:inline;font-size:26px;letter-spacing:-.04em;margin:0 14px 0 0}
+.pd-summary strong {display:inline-flex;vertical-align:4px;font-size:13px;border-radius:18px;color:var(--gold);background:#372e1f99;border:1px solid #f1cc8460;padding:3px 11px;gap:5px}
+.pd-summary .complete {background:#17433c;color:#a8e7ce;border-color:#94ddbc80}
+.pd-summary p {font-size:14px;margin:5px 0;color:#d2e3db}
+.pd-guide,.pd-compass {position:absolute;bottom:17px;pointer-events:none;color:var(--muted)}
+.pd-guide {left:40px;font-size:12px;gap:6px}
+.pd-guide svg {width:15px;height:15px}
+.pd-guide svg:not(:first-child){margin-left:14px}
+.pd-compass {width:74px;height:74px;right:37px;opacity:.5;color:var(--gold)}
+.pd-table:has(aside) .pd-compass {right:435px}
+.pd-table:has(aside) .pd-summary {right:610px}
+.pd-table .rpi {background:transparent}
+.pd-table .rpi-stage {margin:var(--top) 0 var(--bottom)}
+.pd-table .rpi-tools {position:relative;right:24px;top:23px;background:#0b2424ed;border-radius:9px;border:1px solid #ffffff18;gap:1px}
+.rpi-tools button:last-child {border-left:1px solid #ffffff1c}
+.pd-table .rpi-detail {box-sizing:border-box}
+.pd-table .pd-card[aria-expanded=true] {outline:3px solid #ffdb92;outline-offset:4px}
+@media(max-height:780px){
+  .pd-table {--top:74px;--bottom:26px}
+  .pd-summary {top:12px}
+  .pd-summary h1 {font-size:23px}
+  .pd-table .rpi-tools {top:10px}
+  .pd-guide {bottom:10px}
+  .pd-compass {width:48px;height:48px;bottom:8px}
+}
+@media(max-width:1100px){
+  .pd-head {padding:0 16px;gap:12px}
+  .pd-context,.pd-compass {display:none}
+  .pd-table:has(aside) .pd-summary {right:46vw}
+  .pd-table:has(aside) .rpi-tools {align-self:end;top:auto;bottom:0}
+  .pd-table:has(aside) .pd-guide {display:none}
+  .pd-table:has(aside) {--top:102px;--bottom:48px}
+}
+@media(max-width:760px){
+  .pd-head strong,.pd-guide {display:none}
+  .pd-head a {margin-right:auto}
+  .pd-summary {left:14px;right:12px}
+  .pd-summary h1 {font-size:18px}
+  .pd-summary p {font-size:12px}
+  .pd-table {--top:100px;--bottom:48px}
+  .pd-table .rpi-tools {align-self:end;top:auto;bottom:0}
+}

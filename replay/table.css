@@ -1,0 +1,94 @@
+.pd-world *, .pd-bar, .pd-bar * {box-sizing:border-box}
+.pd-table {
+  color:#fff2d7;
+  background:radial-gradient(circle,#a7cfac20 1px,transparent 2px) 0 0/50px 50px,
+    radial-gradient(ellipse at center,#224c46,#0d2424);
+}
+.pd-world {
+  position:relative; width:1170px; height:518px; transform-origin:0 0;
+  display:grid; place-items:center; color:#fff2d7;
+}
+.pd-world > svg {position:absolute; inset:0; fill:none; stroke:#dfbb75; stroke-width:1.6; pointer-events:none}
+.pd-world button.pd-card {
+  --accent:#176050;
+  position:absolute; left:0; top:0; width:196px; height:222px;
+  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+  gap:7px; padding:14px; border:0; border-radius:12px;
+  color:#212f2a; text-align:left; font:14px/1.4 -apple-system,"Apple SD Gothic Neo",sans-serif;
+  background:linear-gradient(140deg,#fff9e9,#ffedc8);
+  box-shadow:0 12px 26px #03141188,inset 0 0 0 1px #fff8;
+  outline:1px solid #96622760; outline-offset:-6px; cursor:pointer;
+}
+.pd-world button:is([data-slot=api],[data-slot=ui]) {
+  left:19px;top:21px;width:198px;
+  box-shadow:-4px 4px #eadaba,-8px 8px #d5c6a7,0 14px 24px #03141199;
+}
+.pd-world button[data-slot=ui] {top:275px; --accent:#205a84}
+.pd-world button[data-slot=test] {left:340px; top:128px; width:218px; height:262px}
+.pd-world button.failed {--accent:#ac311b}
+.pd-world button.choice {left:670px; top:110px; width:238px; height:298px; --accent:#8b4608; }
+.pd-world button[data-slot=retry] {left:974px; top:140px; height:238px}
+.pd-world button.planned {background:#17393499; color:#cee1da; --accent:#bed6cd; border:1px dashed #91b5ab; outline:none; box-shadow:none}
+.pd-card svg {width:15px; height:15px}
+.pd-meta,.pd-state,.pd-inspect {display:flex; gap:5px; align-items:center; color:var(--accent); font-weight:700}
+.pd-meta {font:700 12px monospace; letter-spacing:.04em}
+.pd-state {font-size:13px; margin-top:auto; padding-top:9px; border-top:1px solid #988c7366}
+.pd-state span,.pd-meta span {margin-left:auto; font:11px monospace}
+.pd-print {background:url('./plates.jpg') no-repeat; background-size:200% 300%; height:106px; mix-blend-mode:multiply; flex-shrink:1}
+.planned .pd-print {filter:grayscale(1) invert(1); mix-blend-mode:screen; opacity:.75}
+.pd-card strong {font-size:18px; letter-spacing:-.045em}
+.pd-detail {font-size:13.5px; opacity:.86}
+.pd-detail code {font-size:12.5px}
+.pd-inspect {justify-content:center; background:#f6cb804d; border:1px solid #ae681e; padding:6px; border-radius:6px}
+.pd-world[data-compact=true] .pd-detail {display:none}
+.pd-world[data-compact=true] .pd-state {font-size:14px}
+.pd-world button.pd-card:is(:hover,[aria-expanded=true]) {outline:3px solid #ffdb92; outline-offset:4px}
+.pd-world button.pd-card:focus-visible,.pd-bar :focus-visible {outline:4px solid white; outline-offset:7px}
+.pd-bar {
+  display:flex; align-items:center; gap:10px; padding:0 32px; height:94px;
+  background:#0d2424; border-top:1px solid #ffffff24; color:#f1cc84; font:14px monospace;
+}
+.pd-bar button,.pd-bar select {
+  display:grid; place-items:center; padding:0; border:0; border-radius:6px;
+  background:transparent; color:inherit; font:inherit; min-width:32px; height:36px; cursor:pointer;
+}
+.pd-bar select {border:1px solid #67827a; padding:0 8px; background:#102927}
+.pd-bar button:disabled {opacity:.4; cursor:default}
+.pd-bar button.pd-play {width:44px; height:44px; border-radius:50%; background:#f1cc84; color:#132923; font-size:19px}
+.pd-bar > span {margin:0 12px}
+.pd-track {position:relative; flex:1; margin:0 24px; height:52px}
+.pd-track input {position:absolute; top:0; left:-8px; width:calc(100% + 16px); height:28px; margin:0; border:0; padding:0; appearance:none; accent-color:#f1cc84; cursor:ew-resize}
+.pd-track input::-webkit-slider-thumb {appearance:none; width:16px; height:16px; border-radius:50%; background:#f1cc84; box-shadow:0 0 0 4px #f1cc8444}
+.pd-track button.pd-mark {position:absolute; bottom:0; translate:-50% 0; min-width:24px; height:33px; font:700 12px sans-serif}
+.pd-track button[data-kind=failure] {color:#ff886d}
+.pd-track button[data-kind=passed] {color:#98edbf}
+.pd-mark span {display:none; position:absolute; bottom:58px; left:50%; width:max-content; padding:9px 14px; border-radius:6px; background:#fff2d7; color:#212f2a; font:600 14px sans-serif; box-shadow:0 4px 18px #0006; pointer-events:none}
+.pd-track button:is(:hover,:focus-visible) {background:#ffffff24; z-index:2}
+.pd-mark:hover span,.pd-track:not(:has(.pd-mark:hover)) .pd-mark:focus span {display:block}
+@media(max-width:860px) {
+  .pd-bar {flex-wrap:wrap; gap:4px; padding:6px 12px; height:auto; justify-content:center}
+  .pd-track {order:1; flex-basis:100%}
+  .pd-bar > span {margin:0}
+}
+.pd-mark b {display:flex;gap:3px}
+.pd-mark i {font-style:normal}
+.pd-mark i[data-kind=fixed] {color:#98edbf}
+.pd-world button[data-highlight=true] {outline:3px solid #f1cc84;outline-offset:4px}
+.pd-world button[data-highlight=true]::before {
+  content:"";position:absolute;width:14px;height:14px;left:calc(50% - 8px);top:-15px;
+  background:#f1cc84;border:2px solid #7b501f;transform:rotate(45deg);box-shadow:0 1px 5px #0005;
+}
+.pd-world .pd-card {word-break:keep-all}
+.pd-world .pd-detail {overflow-wrap:anywhere}
+.pd-world .pd-inspect {border-style:dashed;font-weight:650}
+.pd-world .pd-state {white-space:nowrap}
+.pd-world .pd-meta {font-size:11px;letter-spacing:.075em}
+.pd-track button.pd-mark {align-content:start;overflow:visible;bottom:-8px}
+.pd-mark b {line-height:15px}
+.pd-mark em {position:absolute;top:15px;font:12px/18px -apple-system,sans-serif;white-space:nowrap;left:50%;translate:-50% 0;color:#c7d9d0}
+.pd-bar > span {white-space:nowrap}
+.pd-bar button:hover:not(:disabled) {background:#ffffff1a}
+.pd-bar button.pd-play:hover {background:#ffe1a6}
+.pd-track .pd-mark[data-kind=blocked] em {color:#f1cc84;font-weight:bold}
+.pd-track input {z-index:1}
+@media(max-width:860px){.pd-mark em{display:none}}
