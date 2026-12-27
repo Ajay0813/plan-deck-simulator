@@ -16,7 +16,12 @@ CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT, run TEX
 CREATE INDEX IF NOT EXISTS by_run ON events(run,seq);`)
 export const get=id=>db.prepare('SELECT * FROM runs WHERE id=?').get(id)
 export const latest=thread=>db.prepare('SELECT id FROM runs WHERE thread=? ORDER BY created DESC,rowid DESC LIMIT 1').get(thread)?.id
-export const recent=()=>db.prepare('SELECT id,title,created FROM runs ORDER BY created DESC LIMIT 20').all()
+export function recent(date){
+ if(date!==undefined&&!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Use YYYY-MM-DD')
+ return db.prepare(`SELECT id,title,created FROM runs
+ WHERE (? IS NULL OR date(created/1000,'unixepoch','localtime')=?)
+ ORDER BY created DESC,rowid DESC LIMIT 20`).all(date??null,date??null)
+}
 export const events=id=>db.prepare('SELECT data FROM events WHERE run=? ORDER BY seq').all(id).map(r=>JSON.parse(r.data))
 export function add(id,event){
  if(!get(id))throw Error('Unknown run')
@@ -60,4 +65,28 @@ export async function serve(id,open=false){
  const url='http://127.0.0.1:'+port+'/#'+token
  if(open&&process.platform==='darwin'&&!process.env.PLAN_DECK_HOME)spawn('/usr/bin/open',[url],{stdio:'ignore'}).unref()
  return url
+}
+
+// Page by the stable (created, id) pair. Filter noise before counting rows.
+export function page({date,cursor,exclude}={}){
+ if(date!==undefined && (typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||
+    !Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date))throw Error('Use YYYY-MM-DD')
+ const before=cursor===undefined?null:typeof cursor==='string'&&get(cursor)
+ if(cursor!==undefined&&!before)throw Error('Unknown cursor')
+ const rows=db.prepare(`SELECT id,title,created FROM runs
+ WHERE id<>? AND (created,id)<(?,?)
+ AND (? IS NULL OR date(created/1000,'unixepoch','localtime')=?)
+ ORDER BY created DESC,id DESC`).iterate(exclude??'',before?.created??Number.MAX_SAFE_INTEGER,before?.id??'',date??null,date??null)
+ const runs=[]
+ for(const row of rows){
+  const log=events(row.id)
+  if(log.some(e=>e.kind==='query')||!log.some(meaningful))continue
+  runs.push({...row,log})
+  if(runs.length===7)break
+ }
+ return {runs:runs.slice(0,6),nextCursor:runs.length>6?runs[5].id:null}
+}
+export function meaningful(e){
+ if(e.kind!=='stage')return ['complete','ask','answer'].includes(e.kind)
+ return e.source!=='hook'&&(e.source==='deck'||!['도구 실행','파일 변경','테스트 실행'].includes(e.title))
 }

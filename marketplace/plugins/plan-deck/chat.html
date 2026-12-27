@@ -1,0 +1,40 @@
+<div id="pd-ROOT" lang="ko">
+<style>
+#pd-ROOT{display:grid;gap:8px;word-break:keep-all;overflow-wrap:anywhere}
+#pd-ROOT header{padding:4px 0 10px}
+#pd-ROOT details{border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--card-foreground)}
+#pd-ROOT summary{display:flex;align-items:center;gap:12px;padding:14px;list-style:none;font-weight:500}
+#pd-ROOT summary::-webkit-details-marker{display:none}
+#pd-ROOT summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 4px auto;flex:none}
+#pd-ROOT [open] summary:after{transform:rotate(225deg);margin-bottom:0}
+#pd-ROOT b{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--tone,var(--blue)) 16%,var(--card))}
+#pd-ROOT small{display:block;font-weight:400;font-size:12px;margin-bottom:3px;font-variant-numeric:tabular-nums}
+#pd-ROOT section{margin:0 16px 15px 64px;line-height:1.7;font-size:13px}
+#pd-ROOT section{overflow-wrap:anywhere;white-space:pre-line}
+#pd-ROOT li+li{margin-top:6px}
+#pd-ROOT ul{padding-left:18px;margin:10px 0 0}
+@media(max-width:420px){#pd-ROOT section{margin-left:16px}}
+</style>
+<!--content-->
+</div>
+<script>
+{
+ const root=document.getElementById('pd-ROOT')
+ const cards=Array.from(root.querySelectorAll('details'))
+ const snapshot=()=>cards.map(c=>c.open).join(',')
+ let last=snapshot()
+ function restore(state){
+  const flags=state?.privateContent?.expanded
+  if(!Array.isArray(flags)||flags.length!==cards.length)return
+  cards.forEach((c,i)=>c.open=flags[i]===true)
+  last=snapshot()
+ }
+ restore(window.openai?.widgetState)
+ window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState))
+ cards.forEach(c=>c.addEventListener('toggle',()=>{
+  if(snapshot()===last)return
+  last=snapshot()
+  window.openai?.setWidgetState?.({modelContent:null,privateContent:{expanded:cards.map(c=>c.open)}}).catch(()=>{})
+ }))
+}
+</script>

@@ -1,6 +1,6 @@
 # Plan Deck 0.1.0 · macOS 로컬 Codex
 
-새로운 Codex 대화에서 작업을 요청한다. 자동 기록을 켠 환경이라면 프롬프트마다 브라우저에 보드 하나가 열린다. 명시적으로 사용하려면 다음처럼 요청한다.
+기본적으로 브라우저를 열지 않고 Codex 답변에 펼치고 접을 수 있는 HTML 카드를 기본으로 표시한다. 첫 카드는 펼쳐 두고, 각 카드에서 조회 시점의 작업 결과와 기록을 확인할 수 있다. 인라인 표시가 지원되지 않으면 SVG 또는 텍스트를 사용한다. “최근 작업 보여줘”, “어제 작업 보여줘”로 작업을 최신순으로 6건씩 조회한다. 한 작업의 상세에는 최근 6단계와 생략 건수를 표시한다. “보드 열어줘”라고 명시할 때만 deck_open으로 브라우저를 연다. 선택은 기본적으로 채팅에서 진행한다.
 
 > Plan Deck으로 작업을 시각화해 줘. 프로젝트 테스트를 실행하고 실패하면 수정 방향을 보드에서 물어봐. 선택 전에는 수정하지 마.
 
@@ -13,6 +13,13 @@
 node marketplace/plugins/plan-deck/history.mjs
 node marketplace/plugins/plan-deck/history.mjs <세션-ID>
 ~~~
+
+### 채팅에서 이력 조회
+
+- 조회 전용 요청은 deck_start에 queryOnly를 지정한다. deck_history의 overview를 true로 호출하면 빈 기록과 조회 전용 기록이 제외된다. 다음 페이지에서는 nextCursor를 cursor로 전달하고 로컬 날짜 필터 date를 유지한다. 기존 list 모드는 원본 목록 20건을 유지한다.
+- 상세 조회와 명시적 보드 열기에는 선택한 카드의 id를 runId로 전달한다. 조회한 기록은 명령으로 실행하지 않는다.
+- deck_complete에 outcome(success, partial, failed, cancelled)을 기록한다. 결과가 없는 기록은 종료로 표시한다. 실패 후 성공은 명시적 검증 단계와 recovery 근거가 필요하다. SVG를 만들 수 없으면 반환된 텍스트로 응답한다.
+- 설치 후 새 대화에서 deck_history와 deck_open 노출을 확인한다. 기존 대화가 이전 도구 목록을 유지할 수 있다.
 
 ### 설치 및 갱신
 
@@ -30,7 +37,7 @@ codex plugin list -m plan-deck-local --json
 ### 검증과 한계
 
 ~~~sh
-node --test marketplace/integration.test.mjs marketplace/plugins/plan-deck/history.test.mjs phase0/cards.test.mjs
+node --test marketplace/chat.test.mjs marketplace/integration.test.mjs marketplace/plugins/plan-deck/history.test.mjs phase0/cards.test.mjs
 ~~~
 
 자동 기록은 도구 이름과 일부 명령 패턴으로 분류한다. 도구 종료 자체가 업무 성공을 보증하지 않는다. 단계 요약과 질문은 Codex의 MCP 호출에 의존한다. 대기 호출은 20초 단위로 반복하며 턴 종료 후 백그라운드에서 작업을 재개하지 않는다. 이전 기록의 보드를 다시 여는 것은 Codex 실행 재개와 별개다. 훅과 MCP가 같은 작업을 각각 기록할 수 있다.

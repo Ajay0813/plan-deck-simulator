@@ -23,7 +23,8 @@ summary{cursor:pointer}details{margin:24px 0;font-size:14px}footer{color:#959eb3
 <footer>CODEX　/　LOCAL　 ·　Illustrations by unDraw</footer>
 <script>
 const art=/*art*/{}, $=s=>document.querySelector(s)
-const meta={inspect:['탐색','server-status','#d3eafa'],plan:['계획','status-page','#ffeac0'],edit:['수정','maintenance','#e4dfff'],test:['검증','system-update','#d3f2e7'],review:['검토','server-status','#ffdfcd'],complete:['완료','healthy-server','#d3f2e7'],ask:['판단','status-page','#ffeac0'],answer:['선택','status-page','#ffeac0']}
+const meta={inspect:['탐색','server-status','#d3eafa'],plan:['계획','status-page','#ffeac0'],edit:['수정','maintenance','#e4dfff'],test:['검증','system-update','#d3f2e7'],review:['검토','server-status','#ffdfcd'],complete:['결과','healthy-server','#d3f2e7'],ask:['판단','status-page','#ffeac0'],answer:['선택','status-page','#ffeac0']}
+const outcomes={success:'성공',partial:'일부 실패',failed:'실패',cancelled:'취소',ended:'종료'}
 const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;return e}
 const headers={authorization:'Bearer '+location.hash.slice(1)}
 let stamp='',waiting=false
@@ -34,7 +35,7 @@ function render({title,events}){
  $('h1').textContent=title
  const last=events.at(-1),decision=events.findLast(e=>['ask','answer','complete'].includes(e.kind))
  const ask=decision?.kind==='ask'?decision:null
- $('#status').textContent=ask?'선택 대기':last?.kind==='complete'?'작업 종료':last?.kind==='stop'?'턴 종료':'진행 중'
+ $('#status').textContent=ask?'선택 대기':last?.kind==='complete'?(outcomes[last.outcome]||'종료'):last?.kind==='stop'?'턴 종료':'진행 중'
  const log=$('#log'),main=$('main'),section=$('section')
  log.replaceChildren();main.replaceChildren();section.replaceChildren()
  const rows=[]
@@ -48,11 +49,11 @@ function render({title,events}){
    const [label,img,tone]=meta[e.stage||e.kind],b=el('button',''),fig=el('figure',''),pic=new Image()
    pic.src=art[e.status==='failed'?'server-failure':img];pic.alt='';fig.style.background=tone;fig.append(pic)
    const body=el('article',''),line=el('div','');line.className='line'
-   const status=e.kind==='ask'?(e===ask?'선택 대기':'응답됨'):({running:'진행 중',failed:'실패',done:'완료'})[e.status]||'기록'
+   const status=e.kind==='complete'?(outcomes[e.outcome]||'종료'):e.kind==='ask'?(e===ask?'선택 대기':'응답됨'):({running:'진행 중',failed:'실패',done:'완료'})[e.status]||'기록'
    const badge=el('em',status);badge.dataset.status=e.status||''
    line.append(el('small',String(i+1).padStart(2,'0')+'　'+label),badge)
    body.append(line,el('b',e.title),el('small',new Date(e.time).toLocaleTimeString()))
-   b.append(fig,body)
+   if(e.recovery)body.append(el('small','복구 확인 · '+e.recovery));b.append(fig,body)
    b.onclick=()=>{for(const x of main.children)x.setAttribute('aria-pressed',String(x===b));$('aside').textContent=e.detail||e.title}
    main.append(b)
  })
